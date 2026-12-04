@@ -43,16 +43,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (!$err) {
-        $users = load_users();
-        $users[] = [
-            'nama' => $old['nama'],
-            'email' => $old['email'],
-            'hash' => password_hash($pw, PASSWORD_DEFAULT),
-            'dibuat' => date('c'),
-        ];
-        save_users($users);
-        flash_set('Pendaftaran berhasil. Silakan masuk.');
-        redirect('login.php');
+        try {
+            create_user($old['nama'], $old['email'], password_hash($pw, PASSWORD_DEFAULT));
+            flash_set('Pendaftaran berhasil. Silakan masuk.');
+            redirect('login.php');
+        } catch (PDOException $ex) {
+            // kode 23000 = email sudah ada (dua orang daftar bersamaan)
+            if ($ex->getCode() === '23000') {
+                $err['email'] = 'Email ini sudah terdaftar.';
+            } else {
+                throw $ex;
+            }
+        }
     }
 }
 

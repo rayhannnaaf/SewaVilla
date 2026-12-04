@@ -278,3 +278,14 @@ tbody tr:hover{background:var(--bg)}
 
 .meter{height:6px;background:var(--tint);border-radius:99px;overflow:hidden}
 .meter span{display:block;height:100%;width:0;background:var(--blue);transition:width .3s var(--ease)}
+
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem}
+.rowf{display:inline;margin:0}
+.mini{display:inline-block;padding:.3rem .7rem;border:1px solid #e2e8f0;border-radius:8px;background:#fff;color:inherit;font:inherit;font-size:.82rem;cursor:pointer;text-decoration:none}
+.mini:hover{border-color:currentColor}
+.mini.go{background:var(--accent,#2563eb);border-color:var(--accent,#2563eb);color:#fff}
+.tag.no{background:#fee2e2;color:#991b1b}
+.pn .fld{margin-bottom:1rem}
+.pn .fld label{display:block;font-weight:500;font-size:.9rem;margin-bottom:.3rem}
+.pn .inp input,.pn .inp select,.pn .inp textarea{width:100%;box-sizing:border-box;font:inherit;padding:.6rem .8rem;border:1px solid #e2e8f0;border-radius:10px;background:#fff}
+.pn .fld .err{color:#dc2626;font-size:.82rem;margin:.25rem 0 0}
