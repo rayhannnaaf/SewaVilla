@@ -42,7 +42,7 @@ $kolom = 'b.id, b.user_id, b.status, b.dibuat, b.check_in, p.owner_id, p.nama AS
           DATEDIFF(b.check_out, b.check_in) AS malam';
 $akt = ambil("SELECT $kolom $dari WHERE $rel ORDER BY b.dibuat DESC LIMIT 5", [$uid, $uid])->fetchAll();
 $baris = ambil("SELECT $kolom $dari WHERE $rel ORDER BY b.check_in DESC LIMIT 50", [$uid, $uid])->fetchAll();
-
+$properti = data_properti($uid);
 $label = ['menunggu' => 'Menunggu', 'dikonfirmasi' => 'Dikonfirmasi', 'selesai' => 'Selesai', 'dibatalkan' => 'Dibatalkan'];
 function aksi_form(int $id, string $aksi, string $teks, string $konfirm = ''): string {
     return '<form class="rowf" method="post" action="pemesanan_aksi.php"'
@@ -83,7 +83,24 @@ require __DIR__ . '/includes/shell_top.php';
 <li><?= e($teks) ?><time><?= e(waktu_lalu($r['dibuat'])) ?></time></li>
 <?php endforeach; ?></ul></div>
 </div>
-
+<div class="pn rv" id="properti">
+<div class="hd"><h3>Properti saya</h3>
+<span><a class="mini" href="properti.php">Kelola</a> <a class="mini go" href="properti_pdf.php" target="_blank" rel="noopener">Cetak PDF</a></span></div>
+<div class="tw"><table><thead><tr><th>Properti</th><th>Kota</th><th>Harga / malam</th><th>Status</th><th>Pesanan</th><th>Pendapatan</th></tr></thead><tbody>
+<?php if (!$properti): ?><tr><td colspan="6" style="text-align:center;color:#64748b">Belum ada properti. Tambahkan lewat menu Properti.</td></tr><?php endif; ?>
+<?php foreach (array_slice($properti, 0, 5) as $r): ?>
+<tr>
+<td><?= e($r['nama']) ?></td>
+<td><?= e($r['kota']) ?></td>
+<td><?= rupiah($r['harga_malam']) ?></td>
+<td><span class="tag<?= $r['status'] === 'aktif' ? ' go' : '' ?>"><?= e(ucfirst($r['status'])) ?></span></td>
+<td><?= (int)$r['jml_pesanan'] ?></td>
+<td><?= rupiah($r['pendapatan']) ?></td>
+</tr>
+<?php endforeach; ?>
+</tbody></table></div>
+<?php if (count($properti) > 5): ?><p class="sub" style="margin-top:.75rem">Menampilkan 5 dari <?= count($properti) ?> properti. <a href="properti.php">Lihat semua</a></p><?php endif; ?>
+</div>
 <div class="pn rv" id="pemesanan"><h3>Daftar pemesanan</h3>
 <div class="tw"><table><thead><tr><th>Tamu</th><th>Properti</th><th>Check-in</th><th>Malam</th><th>Status</th><th>Aksi</th></tr></thead><tbody>
 <?php if (!$baris): ?><tr><td colspan="6" style="text-align:center;color:#64748b">Belum ada pemesanan. Coba pesan lewat menu Jelajah.</td></tr><?php endif; ?>

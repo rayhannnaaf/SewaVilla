@@ -6,7 +6,16 @@ $flash = flash_get();
 $title = 'Properti | Singgah'; $page = 'dash'; $on = 'properti';
 require __DIR__ . '/includes/shell_top.php';
 ?>
-<div class="hd"><h1>Properti saya</h1><a class="mini go" href="properti_form.php">Tambah properti</a></div>
+<div class="hd"><h1>Properti saya</h1>
+<span>
+<form class="rowf" method="get" action="properti_pdf.php" target="_blank">
+<select class="mini" name="status" aria-label="Filter status">
+<option value="">Semua</option><option value="aktif">Aktif</option><option value="nonaktif">Nonaktif</option>
+</select>
+<button class="mini" type="submit">Cetak PDF</button>
+</form>
+<a class="mini go" href="properti_form.php">Tambah properti</a>
+</span></div>
 <?php if ($flash): ?><p class="msg ok" role="status"><?= e($flash) ?></p><?php endif; ?>
 <div class="pn"><div class="tw"><table>
 <thead><tr><th>Nama</th><th>Kota</th><th>Tipe</th><th>Harga / malam</th><th>Kapasitas</th><th>Status</th><th>Aksi</th></tr></thead><tbody>

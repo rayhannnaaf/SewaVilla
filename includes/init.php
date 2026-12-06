@@ -184,3 +184,20 @@ function opsi(array $pilihan, $dipilih)
     }
     return $h;
 }
+
+// data properti milik user, lengkap dengan jumlah pesanan dan pendapatan per properti
+function data_properti($uid, $status = '')
+{
+    $sql = "SELECT p.*,
+        (SELECT COUNT(*) FROM pemesanan b
+          WHERE b.properti_id = p.id AND b.status <> 'dibatalkan') AS jml_pesanan,
+        (SELECT COALESCE(SUM(b.total), 0) FROM pemesanan b
+          WHERE b.properti_id = p.id AND b.status IN ('dikonfirmasi','selesai')) AS pendapatan
+        FROM properti p WHERE p.owner_id = ?";
+    $args = [$uid];
+    if ($status !== '') {
+        $sql .= ' AND p.status = ?';
+        $args[] = $status;
+    }
+    return ambil($sql . ' ORDER BY p.dibuat DESC', $args)->fetchAll();
+}

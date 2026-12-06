@@ -11,7 +11,7 @@ require __DIR__ . '/head.php';
 <a href="dashboard.php"<?= nav_on('dash') ?>><i data-lucide="layout-dashboard"></i>Ringkasan</a>
 <a href="properti.php"<?= nav_on('properti') ?>><i data-lucide="home"></i>Properti</a>
 <a href="jelajah.php"<?= nav_on('jelajah') ?>><i data-lucide="compass"></i>Jelajah</a>
-<a href="dashboard.php#pemesanan"><i data-lucide="list-checks"></i>Pemesanan</a>
+<a href="pemesanan.php"<?= nav_on('pemesanan') ?>><i data-lucide="list-checks"></i>Pemesanan</a>
 <a href="#"><i data-lucide="calendar"></i>Kalender</a>
 <a href="#"><i data-lucide="star"></i>Ulasan</a>
 <a href="#"><i data-lucide="settings"></i>Pengaturan</a>
