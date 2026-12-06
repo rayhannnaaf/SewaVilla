@@ -1,0 +1,2 @@
+@props(['name', 'label'])
+<div class="fld{{ $errors->has($name) ? ' bad' : '' }}"><label for="{{ $name }}">{{ $label }}</label><div class="inp">{{ $slot }}</div><p class="err">{{ $errors->first($name) }}</p></div>
